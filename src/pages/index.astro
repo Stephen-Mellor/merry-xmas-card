@@ -3,9 +3,12 @@ import ChristmasCard from "../components/ChristmasCard.astro";
 import Layout from "../layouts/Layout.astro";
 import { base64ToString } from "../utils/string";
 
-const name = base64ToString(Astro.url.searchParams.get("n") ?? "");
+const nameQueryParam = Astro.url.searchParams.get("n");
+const fromQueryParam = Astro.url.searchParams.get("f");
+const name = nameQueryParam !== null ? base64ToString(nameQueryParam) : null;
+const from = fromQueryParam !== null ? base64ToString(fromQueryParam) : (import.meta.env.PUBLIC_CARD_FROM ?? null);
 ---
 
 <Layout>
-  <ChristmasCard name={name} />
+  <ChristmasCard recipient={name} sender={from} />
 </Layout>

@@ -2,7 +2,8 @@
 import { hash, hexStringToDecimalDigit } from "../utils/string";
 
 type Props = {
-  name: string;
+  recipient: string | null;
+  sender: string | null;
 };
 
 type XmasImage = { src: string; alt: string };
@@ -20,14 +21,14 @@ const images: { [key: number]: XmasImage } = {
   9: { src: "/assets/tree.png", alt: "Christmas Tree" },
 };
 
-const { name } = Astro.props;
+const { recipient, sender } = Astro.props;
 
 const image: XmasImage | null =
-  name === ""
+  recipient === null
     ? null
     : images[
         hexStringToDecimalDigit(
-          await hash(`${name}${new Date().getFullYear()}`),
+          await hash(`${recipient}${sender ?? ""}${new Date().getFullYear()}`),
         )
       ];
 ---
@@ -38,7 +39,7 @@ const image: XmasImage | null =
 
     <section>
       {
-        name == "" ? (
+        recipient === null ? (
           <>
             <p>Error 404</p>
             <p>Christmas Card</p>
@@ -47,9 +48,9 @@ const image: XmasImage | null =
         ) : (
           <>
             <p>Merry Christmas</p>
-            <p>{name}!</p>
-            {process.env.PUBLIC_CARD_FROM && (
-              <p>From {process.env.PUBLIC_CARD_FROM}</p>
+            <p>{recipient}!</p>
+            {sender && (
+              <p>From {sender}</p>
             )}
           </>
         )
